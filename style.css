@@ -59,3 +59,12 @@ html[lang="zh-Hans"] p { line-height:1.85 }
  nav { gap:clamp(10px,4vw,20px); flex-wrap:wrap }
  nav .language { padding-left:12px }
 }
+
+@media(max-width:820px){
+ nav { gap:16px }
+ nav .language { padding-left:14px }
+}
+@media(max-width:450px){
+ nav { justify-content:space-between; gap:4px; font-size:clamp(12px,3.65vw,14px) }
+ nav .language { padding-left:8px }
+}

@@ -23,7 +23,7 @@ function syncLinks() {
   links.forEach(link => {
     const url = new URL(link.href)
     url.search = state ? '?notes=' + state : ''
-    url.hash = link.closest('footer') ? 'research' : location.hash
+    url.hash = link.closest('footer') ? 'education' : location.hash
     link.href = url.href
   })
 }
