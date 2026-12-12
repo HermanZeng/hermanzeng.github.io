@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hermanzeng.github.io/sitemap.xml
