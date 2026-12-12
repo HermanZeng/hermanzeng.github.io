@@ -6,12 +6,14 @@
 <title>Heming Zeng</title>
 <meta name="description" content="Heming Zeng’s personal site. Notes on distributed storage, AI infrastructure, and the systems I work on.">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="alternate" hreflang="en" href="https://hermanzeng.github.io/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hermanzeng.github.io/zh.html">
 </head>
 <body id="home">
 <header>
 <div class="top"><h1>Heming Zeng</h1>
-<nav aria-label="Sections"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#research">Research</a></nav></div>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#research">Research</a><a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav></div>
 <div class="intro"><div>
 <p>Hi, I’m Heming, a senior software engineer at Alibaba Cloud. I work on distributed storage and AI infrastructure. Lately I’ve been exploring KV cache reuse in LLM inference.</p>
 <a href="https://github.com/HermanZeng">@HermanZeng ↗</a></div>
@@ -48,20 +50,8 @@
 </section>
 </main>
 <footer><a href="https://github.com/HermanZeng">GitHub ↗</a>
+<a class="language" href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a>
 <button id="theme" type="button" aria-pressed="false">Dark mode</button></footer>
-<script>
-const theme = document.querySelector('#theme')
-function mode(dark) {
-  document.body.classList.toggle('dark', dark)
-  theme.setAttribute('aria-pressed', dark)
-  theme.textContent = dark ? 'Light mode' : 'Dark mode'
-}
-try { mode(localStorage.dark === 'true') } catch {}
-theme.onclick = () => {
-  mode(!document.body.classList.contains('dark'))
-  try { localStorage.dark = document.body.classList.contains('dark') } catch {}
-}
-</script>
+<script src="page.js"></script>
 </body>
 </html>
-

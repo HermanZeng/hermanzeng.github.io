@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曾鹤鸣</title>
+<meta name="description" content="曾鹤鸣的个人主页，记录我在分布式存储、AI 基础设施、开源和系统研究方面的工作。">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="alternate" hreflang="en" href="https://hermanzeng.github.io/">
+<link rel="alternate" hreflang="zh-Hans" href="https://hermanzeng.github.io/zh.html">
+</head>
+<body id="home">
+<header>
+<div class="top"><h1>曾鹤鸣</h1>
+<nav aria-label="页面导航"><a href="#work">工作</a><a href="#open-source">开源贡献</a><a href="#research">研究成果</a><a class="language" href="index.html" lang="en" hreflang="en">English</a></nav></div>
+<div class="intro"><div>
+<p>你好，我是曾鹤鸣，阿里云高级软件工程师，主要做分布式存储和 AI 基础设施。最近我在探索大模型推理中的 KV Cache 复用。</p>
+<a href="https://github.com/HermanZeng">@HermanZeng ↗</a></div>
+<img src="mark.svg" alt="" width="128" height="114"></div>
+</header>
+<main>
+<section id="work"><h2><span>01</span>代表工作</h2>
+<article><aside>分布式存储</aside><div><h3>超大规模元数据异步分析</h3>
+<p>我参与构建 EB 级对象存储的元数据异步分析系统。数据时刻都在变化，如何在不影响前台读写性能的前提下，让存储用量统计既准确又及时，是这项工作的核心难题。</p></div></article>
+<article><aside>AI 基础设施</aside><div><h3>AI 智能体的存储隔离</h3><p>我为 AI 智能体设计并实现存储隔离机制，让多个智能体共享底层存储，同时避免单个智能体耗尽其他智能体可用的空间。</p></div></article></section>
+<section id="open-source">
+<h2><span>02</span>开源贡献</h2>
+
+<article><aside><a href="https://github.com/openclaw/openclaw">OpenClaw ↗</a><br>运行时性能</aside><details class="story">
+<summary>为什么删除一个会话会让整个网关卡顿？</summary>
+<div class="note">
+<p>删除一段很长的对话，清理数据需要一些时间，这很正常。但在 OpenClaw 里，连无关的请求也得跟着等。</p>
+<p>我先把<a href="https://github.com/openclaw/openclaw/pull/112424">会话归档</a>移到了后台线程。归档完成后，网关还要执行一次开销很大的 SQLite 清理事务，而它和新请求共用同一个事件循环。</p>
+<p>在<a href="https://github.com/openclaw/openclaw/pull/126035">后续改动</a>中，我把清理事务也交给了后台线程，仍由网关决定是否允许清理。</p>
+<p>在<a href="https://github.com/openclaw/openclaw/pull/126035#issuecomment-5525744431">维护者的测试</a>中，删除包含 20 万行记录的会话时，网关最大心跳间隔从约 805 毫秒降到了 47.64 毫秒。这个指标反映网关停顿了多久，和删除操作的总耗时是两回事。</p>
+</div></details></article>
+<article><aside><a href="https://github.com/openclaw/openclaw">OpenClaw ↗</a><br>任务调度</aside><details class="story"><summary>为什么繁忙的队列会让先到的任务一直等下去？</summary>
+<div class="note"><p>并发上限决定了能同时运行多少个任务，却没有决定下一个空位该给谁。繁忙的队列可能反复抢到空位，让其他队列里更早到达的任务迟迟得不到执行。</p><p>我调整了<a href="https://github.com/openclaw/openclaw/pull/122764">多个队列共享并发名额的调度逻辑</a>，在保持并发上限不变的同时，让各队列中等待已久的任务也有机会运行。</p></div></details></article>
+<article><aside><a href="https://github.com/openclaw/openclaw">OpenClaw ↗</a><br>可靠性</aside><details class="story"><summary>模型只回答了一半就断流了，怎么办？</summary>
+<div class="note"><p>模型一旦输出了部分文本，连接中断就可能被误判为回答已经完成。我为这类<a href="https://github.com/openclaw/openclaw/pull/127338">提前中断的流式响应增加了重试机制</a>。</p></div></details></article>
+</section>
+<section id="research">
+<h2><span>03</span>研究成果</h2>
+<article><aside>IEEE ICCD<br>2020</aside><div>
+<h3><a href="https://doi.org/10.1109/ICCD50377.2020.00033">FAGR: An Efficient File-aware Graph Recovery Scheme for Erasure Coded Cloud Storage Systems ↗</a></h3>
+<p>计算机系统方向最佳论文</p>
+<p>在上海交通大学读研时，我研究的是磁盘故障后的数据恢复问题。即使整个存储系统还在恢复中，能否让用户更早读到完整的文件？</p></div></article>
+<article><aside>授权专利<br>共同发明人</aside><div><h3>分布式事务处理</h3></div></article>
+</section>
+</main>
+<footer><a href="https://github.com/HermanZeng">GitHub ↗</a>
+<a class="language" href="index.html" lang="en" hreflang="en">English</a>
+<button id="theme" type="button" aria-pressed="false">深色模式</button></footer>
+<script src="page.js"></script>
+</body>
+</html>
